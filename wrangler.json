@@ -1,18 +1,20 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "millanel",
+  "name": "millanel-susana",
   "account_id": "32cea642cc2d5a6d080b378c520ac069",
   "main": "worker.js",
   "compatibility_date": "2026-12-30",
   "workers_dev": true,
   "preview_urls": false,
-  "build": { "command": "node scripts/build.mjs" },
+  "build": {
+    "command": "node scripts/build.mjs"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": true
   },
-  "routes": [
-    { "pattern": "millanel-susana.cjherrera-trabajo.workers.dev", "custom_domain": true }
-  ]
+  "vars": {
+    "SITE_URL": "https://millanel-susana.cjherrera-trabajo.workers.dev/"
+  }
 }

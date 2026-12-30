@@ -1,12 +1,7 @@
-// Preserve the redirect already used in production.
+// The workers.dev address is the canonical site; serve it directly.
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === 'millanel-susana.cjherrera-trabajo.workers.dev') {
-      url.protocol = 'https:';
-      url.host = 'millanel-susana.cjherrera-trabajo.workers.dev';
-      return Response.redirect(url.href, 301);
-    }
     const response = await env.ASSETS.fetch(request);
     if (url.pathname === '/deployment.json') {
       const result = new Response(response.body, response);

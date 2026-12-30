@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const config = JSON.parse(await readFile(new URL('../wrangler.json', import.meta.url), 'utf8'));
-const origin = `https://${config.routes.find(route => route.custom_domain).pattern}/`;
+const origin = config.vars.SITE_URL;
+if (!origin || !origin.endsWith('/')) throw new Error('Configurá vars.SITE_URL con la URL principal terminada en /.');
 const expected = process.env.GITHUB_SHA;
 if (!/^[a-f\d]{40}$/.test(expected || '')) throw new Error('Falta GITHUB_SHA.');
 const expectedFiles = {};
@@ -12,7 +13,7 @@ for (const file of ['index.html', 'sitemap.xml', 'robots.txt']) {
 async function get(relative) {
   const url = new URL(relative, origin);
   url.searchParams.set('verify', `${expected}-${Date.now()}`);
-  const response = await fetch(url, { headers: { 'Cache-Control': 'no-cache' }, signal: AbortSignal.timeout(8000) });
+  const response = await fetch(url, { headers: { 'Cache-Control': 'no-cache', 'User-Agent': 'MillanelReleaseVerifier/1.0' }, signal: AbortSignal.timeout(8000) });
   if (!response.ok) throw new Error(`${relative}: HTTP ${response.status}`);
   return response;
 }
@@ -28,7 +29,8 @@ for (let attempt = 1; attempt <= 60; attempt++) {
     console.log(`Publicación comprobada: ${origin} — ${expected}`);
     process.exit(0);
   } catch (error) {
-    console.log(`Comprobación ${attempt}/60: ${error.message}`);
+    const cause = error.cause?.code || error.cause?.message;
+    console.log(`Comprobación ${attempt}/60: ${error.message}${cause ? ` (${cause})` : ''}`);
   }
   if (attempt < 60) await new Promise(resolve => setTimeout(resolve, 10000));
 }
