@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://millanel-susana.cjherrera-trabajo.workers.dev/sitemap.xml

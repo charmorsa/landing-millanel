@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Icono cosmeticos Millanel</title>
+  <desc id="desc">Frasco de perfume y labial en tonos lila y turquesa.</desc>
+  <rect width="512" height="512" rx="112" fill="#dac9df"/>
+  <circle cx="384" cy="118" r="46" fill="#9ce0db"/>
+  <circle cx="116" cy="386" r="34" fill="#b695c0"/>
+  <path d="M186 148h140c18 0 32 14 32 32v204c0 38-31 69-69 69h-66c-38 0-69-31-69-69V180c0-18 14-32 32-32Z" fill="#ffffff"/>
+  <path d="M194 148h124v-34c0-16-13-29-29-29h-66c-16 0-29 13-29 29v34Z" fill="#81638b"/>
+  <path d="M174 248h164v130c0 28-23 51-51 51h-62c-28 0-51-23-51-51V248Z" fill="#5dc1b9"/>
+  <path d="M213 285h86c12 0 21 9 21 21v56c0 12-9 21-21 21h-86c-12 0-21-9-21-21v-56c0-12 9-21 21-21Z" fill="#ffffff" opacity=".9"/>
+  <path d="M225 323h62" stroke="#81638b" stroke-width="20" stroke-linecap="round"/>
+  <path d="M222 454h68" stroke="#81638b" stroke-width="24" stroke-linecap="round"/>
+  <path d="M363 245h42c13 0 24 11 24 24v142c0 23-19 42-42 42s-42-19-42-42V269c0-13 11-24 24-24h-6Z" fill="#81638b"/>
+  <path d="M360 214h54v43h-54z" fill="#b695c0"/>
+  <path d="M371 153h32c10 0 18 8 18 18v43h-68v-43c0-10 8-18 18-18Z" fill="#5dc1b9"/>
+  <path d="M382 287v116" stroke="#dac9df" stroke-width="18" stroke-linecap="round"/>
+  <path d="M115 135c31 11 51 34 60 68-33-8-58-26-74-55-3-6 7-15 14-13Z" fill="#81638b"/>
+</svg>
